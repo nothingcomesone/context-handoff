@@ -1,80 +1,80 @@
 ---
 name: context-handoff
-description: 换新对话前写一份交接单，让新对话、另一台电脑或另一个 agent 不用重讲就能接着做。交接单放在这件活的文件夹里，写清用户要什么、已定的事、做到哪、下一步、文件在哪、红线和坑；每条“已完成”都先核过再写。Trigger on：交接、写交接、换新对话、开新 chat、开个新对话接着做、这个对话太长了、chat 太乱了、换到另一台电脑做、交给另一个 agent 接着做、handoff、context handoff；以及 agent 自己发现对话已被压缩过、同一对话里堆了三件以上不相关的活、开始忘事或重复犯错时（先问用户要不要换，不自己换）。也管接手的一方：新对话收到交接单路径时按“接手”一节做。不管长期规矩和事实，那些写进你的 MEMORY.md 或 CLAUDE.md。
+description: Before switching to a new chat, write a handoff note so a fresh chat, another computer or another agent can carry on without the user re-explaining. The note lives in the task's own folder and states what the user wants, what is already decided, how far the work got, the next steps, where the files are, the red lines and the pitfalls. Every "done" item is checked before it is written down. Trigger on - handoff, context handoff, write a handoff, new chat, start a fresh chat and continue, this chat is too long, this chat is a mess, I'll continue on my other computer, hand this to another agent; also when the agent notices the conversation has been compacted, three or more unrelated tasks have piled up in one chat, or it starts forgetting things or repeating mistakes (ask the user first, never switch on its own). Also covers the receiving side - when a new chat is given a handoff note path, follow "Picking up". Not for long-term rules and facts; those go in your MEMORY.md or CLAUDE.md.
 ---
 
-# 交接单（换新对话接着做）
+# Handoff note (continue in a new chat)
 
-**为什么要有：** 对话越长，模型越容易忘掉早先说过的话，把没做完的说成做完了。在同一个对话里纠正只能顶一阵。换一个新对话，带一份短而准的交接单过去，比在长对话里硬撑可靠。思路来自 Jeff Su 的 newsletter（Context Handoff）。
+**Why:** the longer a chat runs, the more the model forgets what was said early on and reports unfinished work as done. Correcting it inside the same chat only holds for a while. Starting a new chat with a short, accurate handoff note is more reliable than pushing on in a long one. The idea comes from Jeff Su's newsletter (Context Handoff).
 
-**和自动压缩的区别：** 自动压缩是模型自己挑重点，挑错了没人知道。交接单是写给人看的：用户能先读一遍，删错的、补漏的，再带去新对话。
+**How it differs from auto-compaction:** compaction is the model picking what matters by itself, and nobody sees when it picks wrong. A handoff note is written for a person: the user reads it first, deletes what is wrong, adds what is missing, then takes it to the new chat.
 
-## 什么时候写
+## When to write one
 
-- 用户说了上面任一触发词。用户说“我换到另一台电脑做”，意思是当前会话停手、写交接，不是让当前会话接着干。
-- agent 自己发现对话已被压缩过、堆了三件以上不相关的活、开始忘事或重复犯错：**先用一句话问用户要不要换新对话**，用户点头再写。别自己停工。
+- The user says one of the trigger phrases. "I'll continue on my other computer" means: stop here and write a handoff. It does not mean keep working in this chat.
+- The agent notices the chat has been compacted, three or more unrelated tasks have piled up, or it is starting to forget things or repeat mistakes: **ask the user in one sentence whether to switch to a new chat**, and write the note only after they agree. Do not stop work on your own.
 
-## 写在哪
+## Where it goes
 
-1. 交接单放进这件活所在的文件夹，文件名 `00_接续交接.md`。
-2. 同一个文件夹里已经有另一件活的交接单，就用 `00_接续交接_<主题>.md`，别覆盖。
-3. 同一件活再次交接：**原地改写成最新状态**，在顶部写一行“上次交接 YYYY-MM-DD，本次改写”。旧内容在 git 或网盘的版本历史里。
-4. 一个对话里有几件互不相关的活：每件活一份，各放各的文件夹，别合成一份大杂烩。
+1. Put the note in the folder the task lives in, named `00_handoff.md`.
+2. If that folder already has a handoff note for a different task, use `00_handoff_<topic>.md`. Never overwrite.
+3. Handing off the same task again: **rewrite the note in place to the latest state**, with a line at the top: "Previous handoff YYYY-MM-DD, rewritten now". The old version is in git or your cloud drive's version history.
+4. Several unrelated tasks in one chat: one note per task, each in its own folder. Do not merge them into one.
 
-## 写之前先核（最重要的一步）
+## Check before you write (the most important step)
 
-长对话里的记忆正是不可靠的那部分，所以**交接单里每一条“已完成”都要先核过再写**：文件在不在（`ls`）、内容对不对（`grep` 关键句）、提交和推送了没有（`git log origin/main..HEAD`）、线上是否已经生效（只读请求）。核不了的写成“未核：……”，别写成已完成。写另一台电脑的设置（默认模型、版本、在跑的服务）时，注明是在哪台电脑上读到的、什么时候读的。
+Memory of a long chat is exactly the unreliable part, so **every "done" item must be checked before it goes in the note**: does the file exist (`ls`), is the content right (`grep` a key line), was it committed and pushed (`git log origin/main..HEAD`), is it live (a read-only request). Anything you could not check is written as "Unchecked: ...", never as done. When you record settings from another computer (default model, versions, running services), say which computer you read them on and when.
 
-用户的要求和决定**逐字引用原话**并写日期，别转述。被否掉的方案也要写，免得新对话又提一遍。
+**Quote the user's requests and decisions word for word**, with the date. Do not paraphrase. Record rejected options too, so the new chat does not propose them again.
 
-## 交接单的结构
+## Structure of the note
 
 ```markdown
-# <这件活的名字>：新对话接续交接
+# <task name>: handoff to a new chat
 
-<日期>，<哪台电脑>，<写的 agent>。为什么换对话：<一句话>。
-新对话先读本文件和项目的 MEMORY.md 最新几条，再从下面“下一步”接着做，已完成的不要重做。
+<date>, <which computer>, <which agent wrote this>. Why we are switching: <one sentence>.
+New chat: read this file and the latest entries in the project's MEMORY.md, then carry on from "Next steps". Do not redo anything marked done.
 
-## 用户要什么
-<一两句话说清目标>
-- 原话：“……”（日期）
+## What the user wants
+<the goal in one or two sentences>
+- In their words: "..." (date)
 
-## 已经定下的
-- <决定>：“用户原话”（日期）
-- 不做 / 否掉的：<方案>，原因：……
+## Already decided
+- <decision>: "user's words" (date)
+- Rejected: <option>, because ...
 
-## 做到哪了
-- 已完成（已核）：<事>，在 <完整路径>，核法 <命令或看哪里>
-- 进行中：<事>，停在 <哪一步>，<后台任务或临时文件在哪>
-- 没开始：<事>
+## Where the work is
+- Done (checked): <item>, at <full path>, checked by <command or where to look>
+- In progress: <item>, stopped at <step>, <where background jobs or temp files are>
+- Not started: <item>
 
-## 下一步
-1. <新对话要做的第一件事，具体到文件或命令>
-2. ……
+## Next steps
+1. <the first thing the new chat should do, down to the file or command>
+2. ...
 
-## 文件和目录
-- <完整路径>：<是什么>
+## Files and folders
+- <full path>: <what it is>
 
-## 红线和授权范围
-- <能不能发布、发邮件、删除、花钱，用哪个账号，用户已授权到哪一步>
+## Red lines and permissions
+- <may it publish, send email, delete, spend money; which account; how far the user has approved>
 
-## 坑
-- <这次踩过的，新对话容易再踩的>
+## Pitfalls
+- <what went wrong this time that the new chat could easily hit again>
 ```
 
-写短：一般一屏到两屏。细节放在指向的文件里，交接单只放指针。
+Keep it short: usually one or two screens. Details stay in the files the note points to; the note holds only pointers.
 
-## 写完之后
+## After writing
 
-1. 在当前对话回复里给用户两样东西：交接单的**完整路径**，和**一行可以直接贴进新对话的开场白**，例如：
-   `读 <项目文件夹>/00_接续交接.md，按里面的“下一步”接着做。`
-2. 请用户先扫一眼交接单，有错的直接说，改完再开新对话。
-3. 交接给另一台电脑或另一个 agent：只发交接单路径和一句话要求；只该在某一台电脑上做的，写明是哪台。
-4. 交接单是临时的。里面有长期有用的事实或新规矩，写回项目的 `MEMORY.md` 或 `CLAUDE.md`，别只留在交接单里。
+1. In your reply give the user two things: the **full path** to the note, and **one line they can paste straight into the new chat**, for example:
+   `Read <project folder>/00_handoff.md and carry on from "Next steps".`
+2. Ask the user to skim the note and point out anything wrong. Fix it before they open the new chat.
+3. Handing off to another computer or another agent: send only the note's path and a one-line request. If the work must happen on a particular computer, say which.
+4. The note is temporary. Any lasting facts or new rules in it go back into the project's `MEMORY.md` or `CLAUDE.md`, not only the note.
 
-## 接手的一方（新对话）
+## Picking up (the new chat)
 
-1. 先读交接单，再读项目 `MEMORY.md` 最新几条。
-2. 抽两三条“已完成”核一下，核不上的先告诉用户，别照单全收。**交接单里写的本机现状（默认模型、装了哪个版本、哪个服务在跑）一律在这台电脑上先读一次再用**：写交接单的可能是另一台电脑，两台的设置本来就不一样。
-3. 从“下一步”第一条开始做，不重做已完成的。
-4. 做完后在交接单顶部加一行“已接续 YYYY-MM-DD，<哪个对话或 agent>”；整件活收尾时按项目惯例写 MEMORY，交接单留着当记录，不删。
+1. Read the handoff note first, then the latest entries in the project's `MEMORY.md`.
+2. Spot-check two or three "done" items. If any do not hold up, tell the user before going further. **Always re-read local state (default model, installed versions, running services) on this computer before relying on it**: the note may have been written on another computer, and the two are set up differently.
+3. Start from the first item under "Next steps". Do not redo finished work.
+4. When done, add a line at the top: "Picked up YYYY-MM-DD, <which chat or agent>". When the whole task wraps up, record it in MEMORY as the project usually does, and keep the note as a record. Do not delete it.

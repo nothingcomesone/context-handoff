@@ -1,29 +1,27 @@
 # context-handoff
 
-一个 Claude Code / Agent Skill：对话太长、换电脑、换 agent 之前，先写一份交接单，让新对话不用重讲就能接着做。
+A Claude Code / Agent Skill: before a chat gets too long, or before you move to another computer or another agent, write a short, verified handoff note so the next chat can carry on without you re-explaining everything.
 
-A Claude Code / Agent Skill (Chinese): before a long chat falls apart, write a short, verified handoff note so a fresh chat, another machine or another agent can pick up the work without re-explaining.
+## What it does
 
-## 它做什么
+- Writes `00_handoff.md` in the task's folder: what you want, what is decided, how far the work got, next steps, where the files are, red lines and pitfalls.
+- Checks every "done" item before writing it down (does the file exist, is the content right, was it pushed). Anything it could not check is marked "Unchecked".
+- Quotes your requests and decisions word for word, and records rejected options too.
+- Gives you one line to paste into the new chat.
+- When a new chat picks up a note, it spot-checks a few "done" items first, then starts from "Next steps".
 
-- 在这件活的文件夹里写 `00_接续交接.md`：用户要什么、已定的事、做到哪、下一步、文件在哪、红线和坑。
-- 每条“已完成”先核过再写（文件在不在、内容对不对、推送了没有），核不了的标“未核”。
-- 用户的原话逐字引用，被否掉的方案也写上。
-- 给出一行可以直接贴进新对话的开场白。
-- 新对话接手时，先抽查几条“已完成”，再从“下一步”接着做。
+## Install
 
-## 安装
+Copy the `context-handoff/` folder into your skills directory, for example `~/.claude/skills/context-handoff/`.
 
-把 `context-handoff/` 文件夹放进你的 skills 目录，例如 `~/.claude/skills/context-handoff/`。
+## Use
 
-## 用法
+Say "write a handoff", "start a new chat", "this chat is too long", or just `handoff`.
 
-在对话里说“写交接”“换新对话”“这个对话太长了”之类的话，或者直接说 `handoff`。
+## Credit
 
-## 来源
+The idea comes from Jeff Su's newsletter (Context Handoff). This version grew out of everyday teaching and lesson-prep work.
 
-思路来自 Jeff Su 的 newsletter（Context Handoff）。这份 skill 是在日常教学和备课工作里用出来的版本。
+## License
 
-## 许可证
-
-MIT，见 `LICENSE`。
+MIT, see `LICENSE`.
